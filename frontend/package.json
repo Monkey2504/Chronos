@@ -31,7 +31,7 @@
     "@tanstack/react-query": "^5.100.14",
     "@walletconnect/ethereum-provider": "^2.23.9",
     "buffer": "^6.0.3",
-    "date-fns": "4.1.0",
+    "date-fns": "4.4.0",
     "dayjs": "1.11.13",
     "events": "^3.3.0",
     "expo": "~54.0.35",
