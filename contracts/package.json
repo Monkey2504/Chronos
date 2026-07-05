@@ -33,7 +33,7 @@
     "ethers": "^6.16.0",
     "hardhat": "^2.22.16",
     "hardhat-gas-reporter": "^1.0.10",
-    "solhint": "^5.2.0",
+    "solhint": "^6.2.3",
     "solidity-coverage": "^0.8.17",
     "ts-node": "^10.9.2",
     "typechain": "^8.3.2",
