@@ -1,0 +1,42 @@
+name: Deploy contracts — Ethereum Sepolia (testnet)
+
+# Déploiement manuel : Actions → ce workflow → "Run workflow".
+# Pré-requis (Settings → Secrets and variables → Actions) :
+#   DEPLOYER_PRIVATE_KEY = clé privée d'un wallet de TEST financé en ETH
+#                          Sepolia (JAMAIS ta clé mainnet/principale).
+# Les adresses déployées s'affichent dans les logs et sont téléchargeables
+# en artefact (deployment-addresses).
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "deploy-testnet-*"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./contracts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+          cache: "npm"
+          cache-dependency-path: contracts/package-lock.json
+      - run: npm ci
+      - name: Deploy to Ethereum Sepolia
+        env:
+          PRIVATE_KEY: ${{ secrets.DEPLOYER_PRIVATE_KEY }}
+          SEPOLIA_RPC: ${{ secrets.SEPOLIA_RPC }}
+        run: npx hardhat run scripts/deploy.js --network sepolia
+      - name: Upload deployed addresses
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-addresses
+          path: contracts/deployments/sepolia.json
+          if-no-files-found: warn
+

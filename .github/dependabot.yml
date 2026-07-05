@@ -1,0 +1,26 @@
+version: 2
+updates:
+  # Frontend (Expo / wagmi / AppKit — fast-moving web3 deps)
+  - package-ecosystem: "npm"
+    directory: "/frontend"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    groups:
+      expo:
+        patterns: ["expo", "expo-*", "@expo/*", "react-native*"]
+      web3:
+        patterns: ["wagmi", "viem", "@reown/*", "@walletconnect/*"]
+
+  # Smart contracts (Hardhat toolchain)
+  - package-ecosystem: "npm"
+    directory: "/contracts"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+
+  # GitHub Actions versions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

@@ -1,0 +1,8 @@
+{
+  "name": "cerbere-root",
+  "private": true,
+  "description": "Repo root — holds Vercel serverless functions in /api (gas drip). The app itself lives in frontend/.",
+  "dependencies": {
+    "viem": "^2.52.0"
+  }
+}

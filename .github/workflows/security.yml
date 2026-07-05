@@ -1,0 +1,41 @@
+name: Security & Lint
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  solhint:
+    name: Solidity lint (solhint)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./contracts
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+          cache: "npm"
+          cache-dependency-path: contracts/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+
+  slither:
+    name: Static analysis (Slither)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "18"
+      - name: Install contract deps
+        run: npm ci
+        working-directory: ./contracts
+      - name: Run Slither
+        uses: crytic/slither-action@v0.4.0
+        with:
+          target: contracts/
+          node-modules-path: contracts/node_modules
+          fail-on: high
+          slither-args: --filter-paths "node_modules|MockUSDC"

@@ -1,0 +1,16 @@
+# Cerbère & Chronos
+
+> Appli d'épargne grand public. Tu bloques de l'argent jusqu'à une date que tu choisis — personne ne peut y toucher avant, pas même toi. Sans jargon, sans « crypto » visible.
+
+## Produits
+- **Cerbère** : une tirelire à objectif. Une somme, une date (ex. 1 000 € pour le 31 décembre), versée un peu chaque jour, impossible à retirer avant le jour J.
+- **Chronos** : un salaire lissé. Une somme qui te revient un peu chaque jour ou chaque semaine.
+
+## Comment ça marche
+Connexion par Google/email. Paiement par carte (à venir). Les fonds sont gardés par des contrats publics et immuables sur la blockchain Base ; personne (pas même les créateurs) ne peut les ouvrir avant la date choisie.
+
+## Important (honnêteté)
+Phase d'essai : petits montants, contrats non audités, fonds non assurés. Ce n'est PAS un placement et il n'y a AUCUN rendement — l'appli aide à NE PAS dépenser, pas à gagner.
+
+## Lien
+- Site : https://cerbere.vercel.app

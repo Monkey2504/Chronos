@@ -1,0 +1,16 @@
+{
+  "name": "cerbere-chronos-server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend euro (Swan-ready) — Cerbère & Chronos. Phase 1: cœur métier.",
+  "scripts": {
+    "test": "node --import tsx --test src/domain/*.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.9.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3"
+  }
+}
