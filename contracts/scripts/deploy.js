@@ -53,13 +53,7 @@ async function main() {
     // No deploy-time mint — the app's in-UI faucet mints on demand. Saves gas.
   }
 
-  // 2. Deploy CerbereSafe (lump-sum time-lock).
-  console.log("\n→ Deploying CerbereSafe...");
-  const Cerbere = await hre.ethers.getContractFactory("CerbereSafe");
-  const safe = await Cerbere.deploy();
-  await safe.waitForDeployment();
-  const safeAddress = await safe.getAddress();
-  console.log("✓ CerbereSafe:", safeAddress);
+
 
   // 3. Deploy ChronosStreamV2 (scheduled release with recipient).
   console.log("\n→ Deploying ChronosStreamV2...");
@@ -77,7 +71,6 @@ async function main() {
     chainId: String(chainId),
     isMainnet,
     usdc: usdcAddress,
-    cerbereSafe: safeAddress,
     chronosStream: streamAddress,
     deployer: deployer.address,
     deployedAt: new Date().toISOString(),
@@ -90,13 +83,11 @@ async function main() {
 
   console.log("\nFrontend env vars:");
   const suffix = isMainnet ? "MAINNET" : "TESTNET";
-  console.log(`  EXPO_PUBLIC_CERBERE_ADDRESS_${suffix}=${safeAddress}`);
   console.log(`  EXPO_PUBLIC_CHRONOS_ADDRESS_${suffix}=${streamAddress}`);
   if (!isMainnet) console.log(`  EXPO_PUBLIC_USDC_ADDRESS_TESTNET=${usdcAddress}`);
 
   console.log("\nVerify:");
   if (!isMainnet) console.log(`  npx hardhat verify --network ${network} ${usdcAddress}`);
-  console.log(`  npx hardhat verify --network ${network} ${safeAddress}`);
   console.log(`  npx hardhat verify --network ${network} ${streamAddress}`);
 }
 

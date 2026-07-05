@@ -1,5 +1,5 @@
 {
-  "name": "cerbere-root",
+  "name": "chronos-root",
   "private": true,
   "description": "Repo root — holds Vercel serverless functions in /api (gas drip). The app itself lives in frontend/.",
   "dependencies": {
