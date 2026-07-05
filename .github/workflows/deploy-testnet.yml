@@ -34,7 +34,7 @@ jobs:
         run: npx hardhat run scripts/deploy.js --network sepolia
       - name: Upload deployed addresses
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: deployment-addresses
           path: contracts/deployments/sepolia.json
